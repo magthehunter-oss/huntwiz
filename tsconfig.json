@@ -1,0 +1,23 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "//": "supabase/functions is Deno, not React Native: different globals (Deno.serve), different module resolution (jsr:/npm: specifiers, .ts import extensions). Typechecking it with the app's config produces ~25 phantom errors and would hide real ones. Deno checks it instead -- see the deploy step in supabase/functions/chat/README.md.",
+  "exclude": [
+    "supabase/functions",
+    "node_modules"
+  ],
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.d.ts",
+    "expo-env.d.ts",
+    ".expo/types/**/*.ts"
+  ]
+}
